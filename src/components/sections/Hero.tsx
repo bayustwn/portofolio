@@ -25,8 +25,8 @@ const Hero = () => {
                     </a>
                 </div>
                 <a
-                    download="CV-Bayu-Setiawan.pdf"
-                    href="/cv/curriculum-vitae.pdf"
+                    download
+                    href="/cv/curiculum-vitae.pdf"
                     className="flex cursor-pointer gap-2 md:w-fit hover:bg-light-gray/15 flex-row p-3 border border-light-gray/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-blue"
                 >
                     <img src="/icons/download.svg" className="w-5" alt="" aria-hidden="true" />
