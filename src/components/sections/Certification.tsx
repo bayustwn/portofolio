@@ -11,20 +11,26 @@ const Certification = ({ handleImageClick }: CertificationProps) => {
             <ActionBar />
             <h1 className="text-light-gray mt-5">
                 ~$ Bayu Setiawan/ <span className="text-light-blue">Certification</span>
-                <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-3">
-                    {certifications.map((cert, index) => {
-                        return (
-                            <img
-                                className="object-cover rounded-lg hover:scale-95 transform transition-all cursor-pointer"
-                                key={index}
-                                src={`/cert/${cert}`}
-                                alt="cert"
-                                onClick={() => handleImageClick(`/cert/${cert}`)}
-                            />
-                        );
-                    })}
-                </div>
             </h1>
+            <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-3">
+                {certifications.map((cert, index) => {
+                    return (
+                        <button
+                            type="button"
+                            className="block w-full cursor-pointer rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-blue"
+                            key={cert}
+                            onClick={() => handleImageClick(`/cert/${cert}`)}
+                            aria-label={`Buka sertifikat ${index + 1}`}
+                        >
+                            <img
+                                className="w-full object-cover rounded-lg hover:scale-95 transform transition-all"
+                                src={`/cert/${cert}`}
+                                alt={`Sertifikat ${index + 1}`}
+                            />
+                        </button>
+                    );
+                })}
+            </div>
         </div>
     );
 };

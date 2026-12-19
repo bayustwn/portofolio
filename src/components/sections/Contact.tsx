@@ -17,23 +17,28 @@ const Contact = () => {
                 ></div>
                 <img
                     src="/icons/plus.svg"
-                    alt="plus"
+                    alt=""
+                    aria-hidden="true"
                     className="absolute w-5 -bottom-3 -right-3"
                 />
-                <div
-                    onClick={() => window.open(socials.github)}
-                    className="flex z-10 cursor-pointer flex-row gap-3"
+                <a
+                    href={socials.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex z-10 flex-row gap-3 items-center transition-colors hover:text-light-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-blue"
                 >
-                    <img src="/icons/github.svg" alt="github" className="w-5" />
+                    <img src="/icons/github.svg" alt="" aria-hidden="true" className="w-5" />
                     <p>bayustwn</p>
-                </div>
-                <div
-                    onClick={() => window.open(socials.linkedin)}
-                    className="flex z-10 cursor-pointer flex-row gap-3"
+                </a>
+                <a
+                    href={socials.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex z-10 flex-row gap-3 items-center transition-colors hover:text-light-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-blue"
                 >
-                    <img src="/icons/linkedin.svg" alt="linkedin" className="w-5" />
+                    <img src="/icons/linkedin.svg" alt="" aria-hidden="true" className="w-5" />
                     <p>bayusetiawan04</p>
-                </div>
+                </a>
             </div>
         </section>
     );

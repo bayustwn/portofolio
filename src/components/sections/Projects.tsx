@@ -13,22 +13,26 @@ const Projects = ({ handlePreviewClick }: ProjectsProps) => {
         >
             <img
                 src="/icons/plus.svg"
-                alt="plus"
+                alt=""
+                aria-hidden="true"
                 className="absolute w-6 -top-3 -left-3"
             />
             <img
                 src="/icons/plus.svg"
-                alt="plus"
+                alt=""
+                aria-hidden="true"
                 className="absolute w-6 -bottom-3 -right-3"
             />
             <img
                 src="/icons/plus.svg"
-                alt="plus"
+                alt=""
+                aria-hidden="true"
                 className="absolute w-6 -top-3 -right-3"
             />
             <img
                 src="/icons/plus.svg"
-                alt="plus"
+                alt=""
+                aria-hidden="true"
                 className="absolute w-6 -bottom-3 -left-3"
             />
             <div
@@ -46,13 +50,21 @@ const Projects = ({ handlePreviewClick }: ProjectsProps) => {
             </div>
             <div className="grid p-5 mb-5 grid-cols-1 md:grid-cols-4 gap-8 md:gap-5">
                 {projects.map((porto: Project, index: number) => {
+                    const hasGithub = Boolean(porto.link.github && porto.link.github !== "null");
+                    const hasPreview = Boolean(
+                        porto.preview.figma ||
+                        porto.preview.website ||
+                        porto.preview.app ||
+                        porto.preview.backend
+                    );
+
                     return (
                         <div key={index} className="flex z-10 flex-col gap-3">
                             <div className="relative">
                                 <img
                                     src={`/porto/${porto.image}`}
                                     className="w-full h-60 object-cover rounded-lg"
-                                    alt="porto-image"
+                                    alt={porto.title}
                                 />
                                 <div
                                     className="absolute inset-0 rounded-lg"
@@ -68,13 +80,14 @@ const Projects = ({ handlePreviewClick }: ProjectsProps) => {
                             <div className="flex flex-row gap-2 items-center">
                                 <p className="text-xs text-light-gray">Tech Stack:</p>
                                 <div className="flex flex-row gap-2 items-center">
-                                    {porto.stack.map((stack: string, index: number) => {
+                                    {porto.stack.map((stack: string) => {
                                         return (
                                             <img
-                                                key={index}
+                                                key={stack}
                                                 src={`/icons/${stack}`}
                                                 className={`${stack == "android.svg" ? "w-5" : "w-3"}`}
-                                                alt={stack}
+                                                alt=""
+                                                aria-hidden="true"
                                             />
                                         );
                                     })}
@@ -82,31 +95,43 @@ const Projects = ({ handlePreviewClick }: ProjectsProps) => {
                             </div>
                             <p className="text-justify">{porto.description}</p>
                             <div className="flex flex-row text-black gap-2 items-center">
+                                {hasGithub ? (
+                                    <a
+                                        href={porto.link.github}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="px-2 py-1 cursor-pointer bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-blue"
+                                    >
+                                        <span className="flex text-sm flex-row gap-2 items-center">
+                                            <span>Github</span>
+                                            <img src="/icons/right.svg" className="w-4" alt="" aria-hidden="true" />
+                                        </span>
+                                    </a>
+                                ) : (
+                                    <button
+                                        type="button"
+                                        className="px-2 py-1 bg-light-gray/90 cursor-not-allowed"
+                                        disabled
+                                    >
+                                        <span className="flex text-sm flex-row gap-2 items-center">
+                                            <span>Github</span>
+                                            <img src="/icons/right.svg" className="w-4" alt="" aria-hidden="true" />
+                                        </span>
+                                    </button>
+                                )}
                                 <button
-                                    onClick={() =>
-                                        porto.link.github && porto.link.github !== "null"
-                                            ? window.open(porto.link.github)
-                                            : null
-                                    }
-                                    className={`px-2 py-1 cursor-pointer ${porto.link.github && porto.link.github !== "null"
-                                        ? "bg-white"
+                                    type="button"
+                                    onClick={() => handlePreviewClick(porto)}
+                                    disabled={!hasPreview}
+                                    className={`px-2 py-1 ${hasPreview
+                                        ? "cursor-pointer bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-blue"
                                         : "bg-light-gray/90 cursor-not-allowed"
                                         }`}
-                                    disabled={!porto.link.github || porto.link.github === "null"}
                                 >
-                                    <div className="flex text-sm flex-row gap-2">
-                                        <p>Github</p>
-                                        <img src="/icons/right.svg" className="w-4" alt="go" />
-                                    </div>
-                                </button>
-                                <button
-                                    onClick={() => handlePreviewClick(porto)}
-                                    className={`px-2 py-1 cursor-pointer bg-white`}
-                                >
-                                    <div className="flex text-sm flex-row gap-2">
-                                        <p>Preview</p>
-                                        <img src="/icons/right.svg" className="w-4" alt="go" />
-                                    </div>
+                                    <span className="flex text-sm flex-row gap-2 items-center">
+                                        <span>Preview</span>
+                                        <img src="/icons/right.svg" className="w-4" alt="" aria-hidden="true" />
+                                    </span>
                                 </button>
                             </div>
                         </div>
