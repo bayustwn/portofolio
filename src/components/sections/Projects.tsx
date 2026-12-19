@@ -55,6 +55,7 @@ const Projects = ({ handlePreviewClick }: ProjectsProps) => {
                         porto.preview.figma ||
                         porto.preview.website ||
                         porto.preview.app ||
+                        porto.preview.frontend ||
                         porto.preview.backend
                     );
 

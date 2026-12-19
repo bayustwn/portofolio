@@ -10,6 +10,7 @@ export interface Project {
         figma: string;
         website: string;
         app: string;
+        frontend?: string;
         backend?: string;
     };
 }
@@ -204,23 +205,8 @@ export const projects = [
         }
     },
     {
-        image: "bizhub.jpg",
-        stack: ["js.svg", "figma.svg"],
-        title: "Bizhub Monitor",
-        description: "A task management website for employees of PT Bizhub Digital Indonesia.",
-        link: {
-            github: "https://github.com/bayustwn/bizhub",
-        },
-        preview: {
-            figma: "https://www.figma.com/design/nW8RwSMB6rs7ouySpDP5FW/MONITORING-TUGAS?node-id=105-2&t=ug319fYTnQMY3Bh0-1",
-            website: "",
-            app: "",
-            backend: "https://github.com/bayustwn/bizhub-api",
-        }
-    },
-    {
         image: "umkm.png",
-        stack: ["js.svg"],
+        stack: ["react.svg", "vite.svg", "tailwind.svg", "typescript.svg"],
         title: "UMKM Manwet",
         description: "A website for organizing UMKM in Manukan Wetan.",
         link: {
@@ -230,12 +216,13 @@ export const projects = [
             figma: "",
             website: "https://umkmanukanwetan.com",
             app: "",
+            frontend: "https://github.com/bayustwn/umkm-kkn110",
             backend: "https://github.com/bayustwn/umkm-backend-kkn110",
         }
     },
     {
         image: "bizhub-fe.jpg",
-        stack: ["js.svg"],
+        stack: ["react.svg", "vite.svg", "tailwind.svg", "js.svg"],
         title: "Bizhub FE",
         description: "A frontend web app for BizHub's affiliate platform, featuring product catalog, cart, checkout, and member dashboard.",
         link: {
