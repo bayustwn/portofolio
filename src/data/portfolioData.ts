@@ -232,5 +232,19 @@ export const projects = [
             app: "",
             backend: "https://github.com/bayustwn/umkm-backend-kkn110",
         }
+    },
+    {
+        image: "bizhub-fe.jpg",
+        stack: ["js.svg"],
+        title: "Bizhub FE",
+        description: "A frontend web app for BizHub's affiliate platform, featuring product catalog, cart, checkout, and member dashboard.",
+        link: {
+            github: "null",
+        },
+        preview: {
+            figma: "",
+            website: "https://bizhub-fe.bayusetiawan.web.id",
+            app: "",
+        }
     }
 ];
