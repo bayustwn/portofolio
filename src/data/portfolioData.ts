@@ -13,6 +13,7 @@ export interface Project {
         app: string;
         frontend?: string;
         backend?: string;
+        docs?: string;
     };
 }
 
@@ -233,9 +234,22 @@ export const projects = [
     },
     {
         image: "bizhub-fe.jpg",
-        stack: ["react.svg", "vite.svg", "tailwind.svg", "js.svg"],
-        title: "Bizhub FE",
-        description: "A frontend web app for BizHub's affiliate platform, featuring product catalog, cart, checkout, and member dashboard.",
+        imagePosition: "0% 50%",
+        stack: [
+            "react.svg",
+            "vite.svg",
+            "tailwind.svg",
+            "js.svg",
+            "reactrouter.svg",
+            "axios.svg",
+            "bun.svg",
+            "hono.svg",
+            "postgresql.svg",
+            "drizzle.svg",
+            "zod.svg",
+        ],
+        title: "BizHub",
+        description: "A full-stack affiliate platform for digital products with a product catalog, cart and checkout, affiliate link tracking, commission dashboard, withdrawals, ratings, subscriptions, and an admin dashboard.",
         link: {
             github: "null",
         },
@@ -243,6 +257,7 @@ export const projects = [
             figma: "",
             website: "https://bizhub-fe.bayusetiawan.web.id",
             app: "",
+            docs: "https://api-bizhub.bayusetiawan.web.id/api/v1/api-docs",
         }
     }
 ];

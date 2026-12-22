@@ -47,6 +47,7 @@ const ProjectPreviewModal = ({
         { label: "Figma", href: portfolio.preview.figma },
         { label: "Website", href: portfolio.preview.website },
         { label: "App", href: portfolio.preview.app },
+        { label: "API Documentation", href: portfolio.preview.docs },
         { label: "Source Code Frontend", href: portfolio.preview.frontend },
         { label: "Source Code Backend", href: portfolio.preview.backend },
     ].filter((link): link is { label: string; href: string } => Boolean(link.href));

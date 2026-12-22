@@ -67,3 +67,12 @@ html:active::-webkit-scrollbar-thumb {
 html {
   scroll-behavior: smooth;
 }
+
+.stack-tooltip {
+  opacity: 0;
+}
+
+.stack-item:hover .stack-tooltip,
+.stack-item:focus-within .stack-tooltip {
+  opacity: 1;
+}

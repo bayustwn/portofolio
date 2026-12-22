@@ -10,10 +10,15 @@ const STACK_LABELS: Record<string, string> = {
     "android.svg": "Android",
     "figma.svg": "Figma",
     "kotlin.svg": "Kotlin",
+    "reactrouter.svg": "React Router",
+    "axios.svg": "Axios",
     "bun.svg": "Bun",
     "hono.svg": "Hono",
     "prisma.svg": "Prisma",
     "mysql.svg": "MySQL",
+    "postgresql.svg": "PostgreSQL",
+    "drizzle.svg": "Drizzle ORM",
+    "zod.svg": "Zod",
 };
 
 interface ProjectsProps {
@@ -75,7 +80,7 @@ const Projects = ({ handlePreviewClick }: ProjectsProps) => {
                     );
 
                     return (
-                        <div key={index} className="flex z-10 flex-col gap-3">
+                        <div key={index} className="flex relative z-10 flex-col gap-3 hover:z-30 focus-within:z-30">
                             <div className="relative">
                                 <img
                                     src={`/porto/${porto.image}`}
@@ -96,20 +101,33 @@ const Projects = ({ handlePreviewClick }: ProjectsProps) => {
                             </div>
                             <div className="flex flex-wrap gap-x-2 gap-y-1.5 items-center">
                                 <p className="text-xs text-light-gray shrink-0">Tech Stack:</p>
-                                <div className="flex flex-row flex-wrap gap-2 items-center">
+                                <ul className="flex flex-row flex-wrap gap-2 items-center" aria-label="Tech stack">
                                     {porto.stack.map((stack: string) => {
                                         const label = STACK_LABELS[stack] ?? stack.replace(".svg", "");
                                         return (
-                                            <img
-                                                key={stack}
-                                                src={`/icons/${stack}`}
-                                                className={`${stack == "android.svg" ? "w-5" : "w-3"} shrink-0`}
-                                                alt={label}
-                                                title={label}
-                                            />
+                                            <li key={stack} className="relative stack-item">
+                                                <span
+                                                    tabIndex={0}
+                                                    aria-label={label}
+                                                    className="flex items-center justify-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-blue"
+                                                >
+                                                    <img
+                                                        src={`/icons/${stack}`}
+                                                        className={`${stack === "android.svg" ? "h-6 w-6" : "h-5 w-5"} shrink-0 object-contain`}
+                                                        alt=""
+                                                        aria-hidden="true"
+                                                    />
+                                                    <span
+                                                        role="tooltip"
+                                                        className="stack-tooltip pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 -translate-x-1/2 whitespace-nowrap rounded border border-light-blue/50 bg-dark-gray px-2 py-0.5 text-[11px] font-medium leading-4 text-white shadow-[0_4px_12px_rgba(0,0,0,0.45)] transition-opacity duration-150"
+                                                    >
+                                                        {label}
+                                                    </span>
+                                                </span>
+                                            </li>
                                         );
                                     })}
-                                </div>
+                                </ul>
                             </div>
                             <p className="text-left">{porto.description}</p>
                             <div className="flex flex-row flex-wrap text-black gap-2 items-center">
