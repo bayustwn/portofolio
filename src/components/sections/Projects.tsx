@@ -36,6 +36,7 @@ const ProjectCard = ({ porto, onPreviewClick }: ProjectCardProps) => {
     const touchStart = useRef<{ x: number; y: number } | null>(null);
     const hasMultiple = screenshots.length > 1;
     const hasGithub = Boolean(porto.link.github && porto.link.github !== "null");
+    const appDownload = porto.preview.app.endsWith(".apk") ? porto.preview.app : "";
     const hasPreview = Boolean(
         porto.preview.figma ||
         porto.preview.website ||
@@ -219,6 +220,23 @@ const ProjectCard = ({ porto, onPreviewClick }: ProjectCardProps) => {
                             <img src="/icons/right.svg" className="w-4" alt="" aria-hidden="true" />
                         </span>
                     </button>
+                )}
+                {appDownload && (
+                    <a
+                        href={appDownload}
+                        download
+                        className="px-2 py-1 cursor-pointer bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-blue"
+                    >
+                        <span className="flex text-sm flex-row gap-2 items-center">
+                            <img
+                                src="/icons/download.svg"
+                                className="w-4"
+                                alt=""
+                                aria-hidden="true"
+                            />
+                            <span>Download APK</span>
+                        </span>
+                    </a>
                 )}
                 <button
                     type="button"

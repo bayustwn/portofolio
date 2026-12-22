@@ -46,7 +46,10 @@ const ProjectPreviewModal = ({
     const previewLinks = [
         { label: "Figma", href: portfolio.preview.figma },
         { label: "Website", href: portfolio.preview.website },
-        { label: "App", href: portfolio.preview.app },
+        {
+            label: portfolio.preview.app.endsWith(".apk") ? "Download APK" : "App",
+            href: portfolio.preview.app,
+        },
         { label: "API Documentation", href: portfolio.preview.docs },
         { label: "Source Code Frontend", href: portfolio.preview.frontend },
         { label: "Source Code Backend", href: portfolio.preview.backend },
@@ -81,17 +84,29 @@ const ProjectPreviewModal = ({
 
                 <div className="space-y-3">
                     {previewLinks.length > 0 ? (
-                        previewLinks.map((link) => (
-                            <a
-                                key={link.label}
-                                href={link.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className={previewLinkClass}
-                            >
-                                {link.label}
-                            </a>
-                        ))
+                        previewLinks.map((link) => {
+                            const isDownload = link.href.endsWith(".apk");
+                            return (
+                                <a
+                                    key={link.label}
+                                    href={link.href}
+                                    download={isDownload ? "" : undefined}
+                                    target={isDownload ? undefined : "_blank"}
+                                    rel={isDownload ? undefined : "noopener noreferrer"}
+                                    className={previewLinkClass}
+                                >
+                                    {isDownload && (
+                                        <img
+                                            src="/icons/download.svg"
+                                            className="w-4"
+                                            alt=""
+                                            aria-hidden="true"
+                                        />
+                                    )}
+                                    {link.label}
+                                </a>
+                            );
+                        })
                     ) : (
                         <p className="text-light-gray text-center py-4">
                             No preview links available for this project.

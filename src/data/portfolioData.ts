@@ -207,7 +207,7 @@ export const projects = [
         preview: {
             figma: "",
             website: "",
-            app: "https://drive.google.com/drive/folders/1l7DNcVkkn1UaLdmAtveIVwkvB67Ga02O?usp=sharing",
+            app: "/apk/al-quran.apk",
         }
     },
     {
