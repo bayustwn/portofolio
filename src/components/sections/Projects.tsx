@@ -3,22 +3,18 @@ import type { Project } from "../../data/portfolioData";
 
 const STACK_LABELS: Record<string, string> = {
     "react.svg": "React",
-    "vite.svg": "Vite",
     "tailwind.svg": "Tailwind CSS",
     "typescript.svg": "TypeScript",
     "js.svg": "JavaScript",
     "android.svg": "Android",
     "figma.svg": "Figma",
     "kotlin.svg": "Kotlin",
-    "reactrouter.svg": "React Router",
-    "axios.svg": "Axios",
     "bun.svg": "Bun",
     "hono.svg": "Hono",
     "prisma.svg": "Prisma",
     "mysql.svg": "MySQL",
     "postgresql.svg": "PostgreSQL",
     "drizzle.svg": "Drizzle ORM",
-    "zod.svg": "Zod",
 };
 
 interface ProjectsProps {
