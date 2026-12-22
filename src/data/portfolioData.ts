@@ -1,6 +1,10 @@
-export interface Project {
+export interface ProjectScreenshot {
     image: string;
-    imagePosition?: string;
+    position?: string;
+}
+
+export interface Project {
+    screenshots: ProjectScreenshot[];
     stack: string[];
     title: string;
     description: string;
@@ -179,7 +183,7 @@ export const experiences: Experience[] = [
 
 export const projects = [
     {
-        image: "ifishy.jpg",
+        screenshots: [{ image: "ifishy.jpg" }],
         stack: ["android.svg", "figma.svg", "kotlin.svg"],
         title: "Ifishy",
         description: "A mobile app integrated with AI to predict fish diseases.",
@@ -193,7 +197,7 @@ export const projects = [
         }
     },
     {
-        image: "alquran.jpg",
+        screenshots: [{ image: "alquran.jpg" }],
         stack: ["android.svg", "figma.svg", "kotlin.svg"],
         title: "AlQur'an Mobile",
         description: "An offline Quran application that allows users to read the Holy Quran without an internet connection.",
@@ -207,8 +211,13 @@ export const projects = [
         }
     },
     {
-        image: "umkm.jpg",
-        imagePosition: "20% 50%",
+        screenshots: [
+            { image: "umkm.jpg", position: "20% 50%" },
+            { image: "umkm-direktori.jpg", position: "20% 50%" },
+            { image: "umkm-detail.jpg", position: "20% 50%" },
+            { image: "umkm-berita.jpg", position: "20% 50%" },
+            { image: "umkm-register.jpg", position: "20% 50%" },
+        ],
         stack: [
             "react.svg",
             "tailwind.svg",
@@ -232,8 +241,12 @@ export const projects = [
         }
     },
     {
-        image: "bizhub-fe.jpg",
-        imagePosition: "0% 50%",
+        screenshots: [
+            { image: "bizhub-fe.jpg", position: "0% 50%" },
+            { image: "bizhub-katalog.jpg", position: "0% 50%" },
+            { image: "bizhub-detail.jpg", position: "0% 50%" },
+            { image: "bizhub-about.jpg", position: "0% 50%" },
+        ],
         stack: [
             "react.svg",
             "tailwind.svg",
