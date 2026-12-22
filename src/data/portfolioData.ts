@@ -1,5 +1,6 @@
 export interface Project {
     image: string;
+    imagePosition?: string;
     stack: string[];
     title: string;
     description: string;
@@ -205,10 +206,20 @@ export const projects = [
         }
     },
     {
-        image: "umkm.png",
-        stack: ["react.svg", "vite.svg", "tailwind.svg", "typescript.svg"],
-        title: "UMKM Manwet",
-        description: "A website for organizing UMKM in Manukan Wetan.",
+        image: "umkm.jpg",
+        imagePosition: "20% 50%",
+        stack: [
+            "react.svg",
+            "vite.svg",
+            "tailwind.svg",
+            "typescript.svg",
+            "bun.svg",
+            "hono.svg",
+            "prisma.svg",
+            "mysql.svg",
+        ],
+        title: "UMKM Manukan Wetan",
+        description: "A community website for UMKM in Manukan Wetan, featuring a business directory, product catalog with WhatsApp checkout, local news, UMKM registration, and an admin dashboard.",
         link: {
             github: "https://github.com/bayustwn/umkm-kkn110",
         },

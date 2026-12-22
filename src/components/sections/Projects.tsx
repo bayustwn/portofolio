@@ -1,6 +1,21 @@
 import { projects } from "../../data/portfolioData";
 import type { Project } from "../../data/portfolioData";
 
+const STACK_LABELS: Record<string, string> = {
+    "react.svg": "React",
+    "vite.svg": "Vite",
+    "tailwind.svg": "Tailwind CSS",
+    "typescript.svg": "TypeScript",
+    "js.svg": "JavaScript",
+    "android.svg": "Android",
+    "figma.svg": "Figma",
+    "kotlin.svg": "Kotlin",
+    "bun.svg": "Bun",
+    "hono.svg": "Hono",
+    "prisma.svg": "Prisma",
+    "mysql.svg": "MySQL",
+};
+
 interface ProjectsProps {
     handlePreviewClick: (porto: Project) => void;
 }
@@ -48,7 +63,7 @@ const Projects = ({ handlePreviewClick }: ProjectsProps) => {
             <div className="bg-white mb-5 text-black font-semibold text-xl flex justify-center items-center w-fit h-fit">
                 <p>Portofolio.</p>
             </div>
-            <div className="grid p-5 mb-5 grid-cols-1 md:grid-cols-4 gap-8 md:gap-5">
+            <div className="grid p-5 mb-5 grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-8 sm:gap-5">
                 {projects.map((porto: Project, index: number) => {
                     const hasGithub = Boolean(porto.link.github && porto.link.github !== "null");
                     const hasPreview = Boolean(
@@ -65,6 +80,7 @@ const Projects = ({ handlePreviewClick }: ProjectsProps) => {
                                 <img
                                     src={`/porto/${porto.image}`}
                                     className="w-full h-60 object-cover rounded-lg"
+                                    style={porto.imagePosition ? { objectPosition: porto.imagePosition } : undefined}
                                     alt={porto.title}
                                 />
                                 <div
@@ -78,24 +94,25 @@ const Projects = ({ handlePreviewClick }: ProjectsProps) => {
                                     {porto.title}
                                 </h3>
                             </div>
-                            <div className="flex flex-row gap-2 items-center">
-                                <p className="text-xs text-light-gray">Tech Stack:</p>
-                                <div className="flex flex-row gap-2 items-center">
+                            <div className="flex flex-wrap gap-x-2 gap-y-1.5 items-center">
+                                <p className="text-xs text-light-gray shrink-0">Tech Stack:</p>
+                                <div className="flex flex-row flex-wrap gap-2 items-center">
                                     {porto.stack.map((stack: string) => {
+                                        const label = STACK_LABELS[stack] ?? stack.replace(".svg", "");
                                         return (
                                             <img
                                                 key={stack}
                                                 src={`/icons/${stack}`}
-                                                className={`${stack == "android.svg" ? "w-5" : "w-3"}`}
-                                                alt=""
-                                                aria-hidden="true"
+                                                className={`${stack == "android.svg" ? "w-5" : "w-3"} shrink-0`}
+                                                alt={label}
+                                                title={label}
                                             />
                                         );
                                     })}
                                 </div>
                             </div>
-                            <p className="text-justify">{porto.description}</p>
-                            <div className="flex flex-row text-black gap-2 items-center">
+                            <p className="text-left">{porto.description}</p>
+                            <div className="flex flex-row flex-wrap text-black gap-2 items-center">
                                 {hasGithub ? (
                                     <a
                                         href={porto.link.github}
