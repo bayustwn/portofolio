@@ -17,6 +17,7 @@ const ProjectPreviewModal = ({
 }: ProjectPreviewModalProps) => {
     const isVisible = isOpen && Boolean(portfolio);
     const closeButtonRef = useRef<HTMLButtonElement>(null);
+    const videoRef = useRef<HTMLVideoElement>(null);
 
     useEffect(() => {
         if (!isVisible) return;
@@ -34,6 +35,12 @@ const ProjectPreviewModal = ({
         document.body.style.overflow = "hidden";
         closeButtonRef.current?.focus();
 
+        const video = videoRef.current;
+        if (video && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            video.muted = true;
+            void video.play().catch(() => {});
+        }
+
         return () => {
             document.removeEventListener("keydown", handleEscape);
             document.body.style.overflow = previousOverflow;
@@ -42,6 +49,10 @@ const ProjectPreviewModal = ({
     }, [isVisible, onClose]);
 
     if (!isOpen || !portfolio) return null;
+
+    const previewVideo = portfolio.preview.video;
+    const prefersReducedMotion =
+        typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const previewLinks = [
         { label: "Figma", href: portfolio.preview.figma },
@@ -64,7 +75,9 @@ const ProjectPreviewModal = ({
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="project-preview-title"
-                className="bg-dark-gray rounded-lg p-6 w-full max-w-sm"
+                className={`bg-dark-gray rounded-lg p-6 w-full max-h-[90vh] overflow-y-auto ${
+                    previewVideo ? "max-w-3xl" : "max-w-sm"
+                }`}
                 onClick={(e) => e.stopPropagation()}
             >
                 <div className="flex justify-between items-center mb-4 gap-4">
@@ -81,6 +94,25 @@ const ProjectPreviewModal = ({
                         ×
                     </button>
                 </div>
+
+                {previewVideo && (
+                    <div className="mb-4 overflow-hidden rounded-lg bg-black aspect-video ring-1 ring-white/10">
+                        <video
+                            key={previewVideo.src}
+                            ref={videoRef}
+                            src={previewVideo.src}
+                            poster={previewVideo.poster}
+                            className="h-full w-full"
+                            controls
+                            muted
+                            loop
+                            playsInline
+                            autoPlay={!prefersReducedMotion}
+                            preload="metadata"
+                            aria-label={`Video demo ${portfolio.title}`}
+                        />
+                    </div>
+                )}
 
                 <div className="space-y-3">
                     {previewLinks.length > 0 ? (

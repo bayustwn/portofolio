@@ -42,7 +42,8 @@ const ProjectCard = ({ porto, onPreviewClick }: ProjectCardProps) => {
         porto.preview.app ||
         porto.preview.docs ||
         porto.preview.frontend ||
-        porto.preview.backend
+        porto.preview.backend ||
+        porto.preview.video
     );
 
     const goTo = (index: number) => {

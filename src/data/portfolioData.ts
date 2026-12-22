@@ -18,6 +18,10 @@ export interface Project {
         frontend?: string;
         backend?: string;
         docs?: string;
+        video?: {
+            src: string;
+            poster?: string;
+        };
     };
 }
 
@@ -208,6 +212,10 @@ export const projects = [
             figma: "",
             website: "",
             app: "/apk/al-quran.apk",
+            video: {
+                src: "/video/al-quran-demo.mp4",
+                poster: "/video/al-quran-demo-poster.jpg",
+            },
         }
     },
     {
