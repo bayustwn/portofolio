@@ -197,7 +197,11 @@ export const projects = [
         preview: {
             figma: "https://www.figma.com/design/qwZgiefJnmTZntrgBwM6yT/Bangkit-2024?node-id=5-5&t=4weAjAmaXEksbe4Q-1",
             website: "",
-            app: "",
+            app: "/apk/ifishy.apk",
+            video: {
+                src: "/video/ifishy-demo.mp4",
+                poster: "/video/ifishy-demo-poster.jpg",
+            },
         }
     },
     {
